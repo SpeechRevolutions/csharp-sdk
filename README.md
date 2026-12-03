@@ -61,13 +61,13 @@ Pass a `TranscribeOptions`. `Diarize` is a Deepgram-compatible alias for
 | `Diarize` | `bool?` | `null` | alias for `SpeakerLabels` |
 | `Nltk` | `bool` | `true` | restore punctuation & capitalization |
 | `Tier` | `ProcessingTier` | `Standard` | `Standard` — the only tier currently available |
-| `CustomVocabulary` | `IReadOnlyList<string>?` | `null` | keyterms, given to the model and matched by sound; add-on, +$0.05/hr |
+| `CustomVocabulary` | `IReadOnlyList<string>?` | `null` | keyterms, given to the model and matched by sound; add-on, +$0.02/hr |
 | `Summarize` | `bool` | `false` | `result.Summary` (`Text`, `Bullets`); add-on, +$0.02/hr |
 | `AutoChapters` | `bool` | `false` | `result.Chapters`: headline + gist sections covering the whole recording; with `Summarize`: +$0.02/hr once |
-| `FilterProfanity` | `bool` | `false` | strong profanity masked (`s***`); add-on, +$0.01/hr |
+| `FilterProfanity` | `bool` | `false` | strong profanity masked (`s***`); free |
 | `KnownSpeakers` | `IReadOnlyList<string>?` | `null` | speaker identification: `result.SpeakerNames` maps each speaker to one of them, or leaves it unnamed (needs `SpeakerLabels`); add-on, +$0.02/hr |
-| `RedactPii` | `bool` | `false` | names, organisations, places, addresses, dates, account / card / phone / SSN / IP numbers replaced by `[PERSON_NAME]`-style labels (or `####` with `RedactPiiSub = "hash"`); narrow with `RedactPiiPolicies` (`PiiPolicies.All`); add-on, +$0.08/hr |
-| `EntityDetection` | `bool` | `false` | `result.Entities`: the same types, typed and timed; add-on, +$0.08/hr |
+| `RedactPii` | `bool` | `false` | names, organisations, places, addresses, dates, account / card / phone / SSN / IP numbers replaced by `[PERSON_NAME]`-style labels (or `####` with `RedactPiiSub = "hash"`); narrow with `RedactPiiPolicies` (`PiiPolicies.All`); add-on, +$0.04/hr |
+| `EntityDetection` | `bool` | `false` | `result.Entities`: the same types, typed and timed; add-on, +$0.04/hr |
 | `Paragraphs` | `bool` | `false` | `result.Paragraphs`, speaker-aware with sentences; free |
 | `Verbatim` | `bool?` | `null` (server default) | keep or drop fillers and false starts |
 | `Extra` | `IDictionary<string, object?>?` | `null` | any other API option, sent as given |
@@ -233,7 +233,7 @@ Console.WriteLine($"saved to {outPath}");
 
 ## Real-time streaming
 
-Real-time transcription over WebSocket, $0.15 per session hour (early access). Audio is PCM16
+Real-time transcription over WebSocket, $0.15 per session hour. Audio is PCM16
 mono 16 kHz; `Streaming.LoadPcm16Async(path)` converts any file with ffmpeg. No extra package:
 it uses .NET's `ClientWebSocket`.
 
@@ -269,10 +269,10 @@ Console.WriteLine(result.Text);
 - `await foreach (var e in session.Events.ReadAllAsync())` reads the same events as `OnEvent`.
 - `TurnDetection = new TurnDetection { Threshold = 0.5, MaxSilenceMs = 800 }` tunes when a turn
   ends; `await session.EndTurnAsync()` ends one now (push-to-talk).
-- **PII redaction** (+$0.12 per session hour): `RedactPii = true` redacts finals before they reach you
+- **PII redaction** (+$0.06 per session hour): `RedactPii = true` redacts finals before they reach you
   (`RedactPiiPolicies` / `RedactPiiSub` as in batch). Partials are not sent while it is on, unless
   `IncludePartials = true`, in which case they arrive unredacted.
-- **Voice focus** (+$0.10 per session hour): lock the stream to one enrolled voice, so other people and
+- **Voice focus** (+$0.05 per session hour): lock the stream to one enrolled voice, so other people and
   background voices are left out. Enrol once with `CaptureVoiceprint = true`: the result carries
   `result.Voiceprint` and `result.VoiceprintQuality` (capture again until `Ok`). Then pass
   `Voiceprint = ...` (and optionally `SpeakerPolicy = "strict"`). A `voice_focus` event says whether the
