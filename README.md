@@ -28,7 +28,7 @@ var result = await client.TranscribeAsync("meeting.mp3", new TranscribeOptions
 
 Console.WriteLine(result.Text);
 foreach (var u in result.Utterances)
-    Console.WriteLine($"Speaker {u.Speaker}: {u.Text}");
+    Console.WriteLine($"{u.Speaker}: {u.Text}");
 ```
 
 That is a complete `Program.cs` for `dotnet new console`. The snippets below

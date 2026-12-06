@@ -162,7 +162,7 @@ public sealed class StreamOptions
     public IReadOnlyList<string>? Vocabulary { get; set; }
     public TurnDetection? TurnDetection { get; set; }
     /// <summary>
-    /// PII redaction (+$0.12 per session hour): finals are redacted before they reach you. Partials are not
+    /// PII redaction (+$0.06 per session hour): finals are redacted before they reach you. Partials are not
     /// sent while it is on, unless <see cref="IncludePartials"/> is true, in which case they arrive unredacted.
     /// </summary>
     public bool RedactPii { get; set; }
@@ -173,7 +173,7 @@ public sealed class StreamOptions
     /// <summary>Send partials (unredacted) even with <see cref="RedactPii"/>. Null leaves the server default.</summary>
     public bool? IncludePartials { get; set; }
     /// <summary>
-    /// Voice focus (+$0.10 per session hour, billed only while a <c>voice_focus</c> event says active): lock
+    /// Voice focus (+$0.05 per session hour, billed only while a <c>voice_focus</c> event says active): lock
     /// the stream to this enrolled voice (a <see cref="StreamResult.Voiceprint"/> from an earlier session).
     /// </summary>
     public string? Voiceprint { get; set; }

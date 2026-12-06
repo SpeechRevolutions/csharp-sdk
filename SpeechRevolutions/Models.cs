@@ -84,7 +84,7 @@ public sealed class TranscribeOptions
     /// <summary>Add-on: a summary (<see cref="TranscriptResult.Summary"/>). +$0.02 per audio hour.</summary>
     public bool Summarize { get; set; }
 
-    /// <summary>Add-on: strong profanity masked ("s***") in every output format. +$0.01 per audio hour.</summary>
+    /// <summary>Add-on: strong profanity masked ("s***") in every output format. Free.</summary>
     public bool FilterProfanity { get; set; }
 
     /// <summary>Speaker-aware paragraphs in the JSON output (<see cref="TranscriptResult.Paragraphs"/>). Free.</summary>
@@ -105,7 +105,7 @@ public sealed class TranscribeOptions
 
     /// <summary>
     /// PII redaction in every output format: names, organisations, places, addresses, dates, account / card /
-    /// phone / SSN / IP numbers. +$0.08 per audio hour. <see cref="RedactPiiPolicies"/> narrows the types
+    /// phone / SSN / IP numbers. +$0.04 per audio hour. <see cref="RedactPiiPolicies"/> narrows the types
     /// (default all, see <see cref="PiiPolicies.All"/>); <see cref="RedactPiiSub"/> is <c>"entity_name"</c>
     /// (<c>[PERSON_NAME]</c>, the default) or <c>"hash"</c> (<c>####</c>).
     /// </summary>
@@ -115,7 +115,7 @@ public sealed class TranscribeOptions
     /// <summary><c>"entity_name"</c> or <c>"hash"</c>. Sent only with <see cref="RedactPii"/>.</summary>
     public string? RedactPiiSub { get; set; }
 
-    /// <summary>Entity detection (<see cref="TranscriptResult.Entities"/>): the same types, typed and timed. +$0.08 per audio hour.</summary>
+    /// <summary>Entity detection (<see cref="TranscriptResult.Entities"/>): the same types, typed and timed. +$0.04 per audio hour.</summary>
     public bool EntityDetection { get; set; }
 
     /// <summary>Keep (true) or drop (false) fillers and false starts. Null leaves the server default.</summary>
