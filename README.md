@@ -250,8 +250,8 @@ await using var session = await client.StreamAsync(new StreamOptions
 });
 foreach (var chunk in Microphone()) // PCM16 mono 16 kHz, at the pace it's produced
     session.SendAudio(chunk);
-var result = await session.FinishAsync(); // waits for transcription.done
-Console.WriteLine(result.Text);
+var streamed = await session.FinishAsync(); // waits for transcription.done
+Console.WriteLine(streamed.Text);
 ```
 
 | Event | Fields |
@@ -260,7 +260,8 @@ Console.WriteLine(result.Text);
 | `transcription.partial` | `Index`, `Text`, `Stable` (`Text[..Stable]` is settled), `AudioS` |
 | `final` | `Index`, `Text`, `Start`, `End`, `PiiStatus` (`"patterns_only"` when redaction fell back to patterns) |
 | `final.revised` | `Index`, `Text`: a better version of an earlier final |
-| `speech.started` / `turn.ended` | `AudioS` / `Index`, `Start`, `End`, `Probability`, `Forced` |
+| `speech.started` / `turn.ended` | `AudioS` / `Index`, `Start`, `End`, `Probability` (may be `null`), `Forced` |
+| `audio.committed` | `through_ms` (in `RawJson`): audio before this point is safely received (the SDK uses it to trim its replay buffer; you can ignore it) |
 | `language.detected` | `Language`, `Index` |
 | `transcription.done` | `Text` |
 | `voice_focus` | `Active`: the stream is locked to the voiceprint |
