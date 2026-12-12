@@ -10,7 +10,7 @@
     <PackageId>SpeechRevolutions</PackageId>
     <Authors>Speech Revolutions</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageTags>speech-to-text;stt;transcription;whisper;asr;streaming;real-time;diarization</PackageTags>
+    <PackageTags>speech-to-text;stt;transcription;asr;streaming;real-time;diarization</PackageTags>
     <PackageProjectUrl>https://www.speechrevolutions.com</PackageProjectUrl>
     <RepositoryUrl>https://github.com/SpeechRevolutions/csharp-sdk</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>

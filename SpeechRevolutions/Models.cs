@@ -66,7 +66,7 @@ public sealed class TranscribeOptions
     public IReadOnlyList<string>? CustomVocabulary { get; set; }
 
     /// <summary>
-    /// Optional ISO 639-1 language code from Whisper's set (e.g. <c>"en"</c>, <c>"ru"</c>).
+    /// Optional ISO 639-1 language code from the supported list (e.g. <c>"en"</c>, <c>"ru"</c>).
     /// <c>null</c> (the default) or <c>"auto"</c> means automatic language detection.
     /// When set, detection is skipped and the whole job is transcribed in that language;
     /// pinning the wrong language makes the model translate into it (Russian audio pinned
