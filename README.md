@@ -1,5 +1,7 @@
 # Speech Revolutions — C# SDK
 
+[![NuGet](https://img.shields.io/nuget/v/SpeechRevolutions)](https://www.nuget.org/packages/SpeechRevolutions) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) · [Docs](https://docs.speechrevolutions.com)
+
 Official C# client for the [Speech Revolutions](https://www.speechrevolutions.com) speech-to-text API. Async-first (`net8.0`),
 in the style of the Deepgram / ElevenLabs .NET clients.
 
